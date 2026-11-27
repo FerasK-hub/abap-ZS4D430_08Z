@@ -1,0 +1,43 @@
+@Metadata.layer: #CORE
+@UI.headerInfo: {
+  typeName: 'Kunde',
+  typeNamePlural: 'Kunden',
+  title: { type: #STANDARD, value: 'CustomerName' },
+  description: { type: #STANDARD, value: 'Email' }
+}
+annotate view ZC_08Z_CUSTOMER with
+{
+  @UI.facet: [ { id: 'GeneralInfo', purpose: #STANDARD,
+    type: #IDENTIFICATION_REFERENCE, label: 'Kundendaten', position: 10 } ]
+  @UI.hidden: true
+  @Consumption.filter.hidden: true
+  CustomerUUID;
+
+  @EndUserText.label: 'Kundenname'
+  @UI.lineItem: [ { position: 10, label: 'Kundenname' } ]
+  @UI.identification: [ { position: 10, label: 'Kundenname' } ]
+  @UI.selectionField: [ { position: 10 } ]
+  CustomerName;
+
+  @EndUserText.label: 'E-Mail'
+  @UI.lineItem: [ { position: 20, label: 'E-Mail' } ]
+  @UI.identification: [ { position: 20, label: 'E-Mail' } ]
+  @UI.selectionField: [ { position: 20 } ]
+  Email;
+
+  @UI.hidden: true
+  @Consumption.filter.hidden: true
+  CreatedBy;
+  @UI.hidden: true
+  @Consumption.filter.hidden: true
+  CreatedAt;
+  @UI.hidden: true
+  @Consumption.filter.hidden: true
+  LastChangedBy;
+  @UI.hidden: true
+  @Consumption.filter.hidden: true
+  LastChangedAt;
+  @UI.hidden: true
+  @Consumption.filter.hidden: true
+  LocalLastChangedAt;
+}
